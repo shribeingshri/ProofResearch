@@ -88,6 +88,45 @@ export const MOCK_PROJECTS: Project[] = [
     confidentiality_level: 'PUBLIC',
     created_at: '2026-10-06T09:30:00.000Z',
     sponsor_profile: MOCK_USERS[1]
+  },
+  {
+    id: 'p3333333-3333-3333-3333-333333333333',
+    title: 'Real-Time Graph Neural Network Fraud Detection for Instant Payment Rails',
+    public_summary: 'Designing a low-latency GraphSAGE + Isolation Forest ensemble to detect multi-hop money laundering rings and anomalous UPI/card transaction graphs under 25ms p99 inference.',
+    engagement_model: 'FUNDED',
+    budget: 150000.00,
+    currency: 'INR',
+    status: 'OPEN',
+    created_by: 'u1111111-1111-1111-1111-111111111111',
+    confidentiality_level: 'HIGH',
+    created_at: '2026-10-08T10:00:00.000Z',
+    sponsor_profile: MOCK_USERS[0]
+  },
+  {
+    id: 'p4444444-4444-4444-4444-444444444444',
+    title: 'Zero-Day Network Intrusion Detection Using Deep Packet Autoencoders',
+    public_summary: 'Building an unsupervised PyTorch autoencoder anomaly detector trained on benign flow telemetry to flag zero-day lateral movement and port-scan bursts without static signatures.',
+    engagement_model: 'FUNDED',
+    budget: 120000.00,
+    currency: 'INR',
+    status: 'OPEN',
+    created_by: 'u1111111-1111-1111-1111-111111111111',
+    confidentiality_level: 'HIGH',
+    created_at: '2026-10-10T11:30:00.000Z',
+    sponsor_profile: MOCK_USERS[0]
+  },
+  {
+    id: 'p5555555-5555-5555-5555-555555555555',
+    title: 'Multi-Spectral Satellite Segmentation for Urban Heat & Deforestation Monitoring',
+    public_summary: 'Open climate-tech benchmark applying U-Net and Sentinel-2 multi-spectral bands to quantify canopy loss and urban heat-island shifts with reproducible geospatial pipelines.',
+    engagement_model: 'KNOWLEDGE_SHARING',
+    budget: 0.00,
+    currency: 'INR',
+    status: 'OPEN',
+    created_by: 'u2222222-2222-2222-2222-222222222222',
+    confidentiality_level: 'PUBLIC',
+    created_at: '2026-10-12T08:45:00.000Z',
+    sponsor_profile: MOCK_USERS[1]
   }
 ];
 
@@ -104,6 +143,24 @@ export const MOCK_PROJECT_CONFIDENTIAL: ProjectConfidential[] = [
     project_id: 'p2222222-2222-2222-2222-222222222222',
     confidential_brief: 'Open repository under Creative Commons CC-BY 4.0. Contributor guidelines require markdown documentation for chart labels and semantic SVG annotations.',
     created_at: '2026-10-06T09:35:00.000Z'
+  },
+  {
+    id: 'b3333333-3333-3333-3333-333333333333',
+    project_id: 'p3333333-3333-3333-3333-333333333333',
+    confidential_brief: 'SYNTHETIC ANONYMIZED TRANSACTION GRAPH SCHEMA: Nodes represent salted account hashes; edges encode amount, velocity, and merchant category. Target false-positive rate < 0.8% at 94%+ recall.',
+    created_at: '2026-10-08T10:05:00.000Z'
+  },
+  {
+    id: 'b4444444-4444-4444-4444-444444444444',
+    project_id: 'p4444444-4444-4444-4444-444444444444',
+    confidential_brief: 'RESTRICTED PCAP TELEMETRY SPECIFICATION: Feature extraction must run on NetFlow v9 + TLS JA3 fingerprints without storing raw PII payloads. ONNX export required for edge sensor deployment.',
+    created_at: '2026-10-10T11:35:00.000Z'
+  },
+  {
+    id: 'b5555555-5555-5555-5555-555555555555',
+    project_id: 'p5555555-5555-5555-5555-555555555555',
+    confidential_brief: 'Open Sentinel-2 L2A dataset indices (NDVI, NDBI, NDWI). All GeoTIFF tiling scripts and IoU validation notebooks are published under MIT License.',
+    created_at: '2026-10-12T08:50:00.000Z'
   }
 ];
 
@@ -169,6 +226,34 @@ export const MOCK_MILESTONES: Milestone[] = [
     ai_generated: true,
     human_approved: false,
     created_at: '2026-10-06T09:15:00.000Z'
+  },
+  {
+    id: 'm3333333-3333-3333-3333-333333333333',
+    project_id: 'p3333333-3333-3333-3333-333333333333',
+    title: 'Milestone 1: Temporal Transaction Graph Builder & Baseline GNN',
+    description: 'Construct sliding-window PyTorch Geometric transaction graphs and benchmark GraphSAGE anomaly scoring.',
+    required_skills: ['Python', 'PyTorch Geometric', 'Graph Analytics', 'Fraud Detection'],
+    deliverables: ['Graph Construction Pipeline', 'Baseline AUC-ROC & Latency Benchmark'],
+    acceptance_criteria: 'p99 inference latency <= 25ms on 10k-edge batch with ROC-AUC >= 0.94.',
+    budget: 75000.00,
+    status: 'ACTIVE',
+    ai_generated: true,
+    human_approved: true,
+    created_at: '2026-10-08T10:15:00.000Z'
+  },
+  {
+    id: 'm4444444-4444-4444-4444-444444444444',
+    project_id: 'p4444444-4444-4444-4444-444444444444',
+    title: 'Milestone 1: Packet Feature Extractor & Autoencoder Training',
+    description: 'Extract stateless flow statistics and train deep reconstruction autoencoder with adaptive anomaly thresholding.',
+    required_skills: ['Python', 'PyTorch', 'Network Security', 'Anomaly Detection'],
+    deliverables: ['Flow Telemetry Extractor', 'ONNX Autoencoder Artifact'],
+    acceptance_criteria: 'Zero-day recall >= 92% with < 1% false-positive alert rate.',
+    budget: 60000.00,
+    status: 'ACTIVE',
+    ai_generated: true,
+    human_approved: true,
+    created_at: '2026-10-10T11:45:00.000Z'
   }
 ];
 
