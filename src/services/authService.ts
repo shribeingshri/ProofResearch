@@ -5,6 +5,19 @@ import { MOCK_USERS } from '../data/mockData';
 const ACTIVE_USER_KEY = 'proof_research_active_user_id';
 const useMockData = import.meta.env.VITE_USE_MOCK_DATA === 'true';
 
+type AuthListener = (event: string, session: any) => void;
+const localAuthListeners = new Set<AuthListener>();
+
+function notifyLocalAuthListeners(event: string, session: any) {
+  localAuthListeners.forEach((cb) => {
+    try {
+      cb(event, session);
+    } catch (err) {
+      console.warn('Auth listener error:', err);
+    }
+  });
+}
+
 export const authService = {
   /**
    * Retrieves the currently authenticated user profile from auth.users -> public.users.
@@ -45,11 +58,12 @@ export const authService = {
       return null;
     }
 
-    // Explicit offline mock fallback mode only if VITE_USE_MOCK_DATA=true
-    if (useMockData) {
+    // Local / offline fallback mode when Supabase is not configured or VITE_USE_MOCK_DATA=true
+    if (!isSupabaseConfigured || useMockData) {
+      if (typeof localStorage === 'undefined') return null;
       const savedUserId = localStorage.getItem(ACTIVE_USER_KEY);
-      const targetUserId = savedUserId || MOCK_USERS[0].id;
-      return MOCK_USERS.find(u => u.id === targetUserId) || MOCK_USERS[0];
+      if (!savedUserId) return null;
+      return MOCK_USERS.find(u => u.id === savedUserId) || null;
     }
 
     return null;
@@ -96,10 +110,14 @@ export const authService = {
       };
     }
 
-    // Mock fallback login when VITE_USE_MOCK_DATA=true
-    const matched = MOCK_USERS.find(u => u.email.toLowerCase() === email.toLowerCase());
+    // Local / offline fallback login when Supabase is not configured or VITE_USE_MOCK_DATA=true
+    const normalizedEmail = email.trim().toLowerCase();
+    const matched = MOCK_USERS.find(u => u.email.toLowerCase() === normalizedEmail);
     if (matched) {
-      localStorage.setItem(ACTIVE_USER_KEY, matched.id);
+      if (typeof localStorage !== 'undefined') {
+        localStorage.setItem(ACTIVE_USER_KEY, matched.id);
+      }
+      notifyLocalAuthListeners('SIGNED_IN', { user: matched });
       return matched;
     }
     throw new Error(`Invalid credentials for ${email}`);
@@ -109,21 +127,29 @@ export const authService = {
    * Sign out current user session.
    */
   async signOut(): Promise<void> {
-    if (isSupabaseConfigured) {
+    if (isSupabaseConfigured && !useMockData) {
       await supabase.auth.signOut();
     }
-    localStorage.removeItem(ACTIVE_USER_KEY);
+    if (typeof localStorage !== 'undefined') {
+      localStorage.removeItem(ACTIVE_USER_KEY);
+    }
+    notifyLocalAuthListeners('SIGNED_OUT', null);
   },
 
   /**
    * Register auth state change listener.
    */
   onAuthStateChange(callback: (event: string, session: any) => void) {
-    if (isSupabaseConfigured) {
+    if (isSupabaseConfigured && !useMockData) {
       const { data } = supabase.auth.onAuthStateChange(callback);
       return data.subscription;
     }
-    return { unsubscribe: () => {} };
+    localAuthListeners.add(callback);
+    return {
+      unsubscribe: () => {
+        localAuthListeners.delete(callback);
+      }
+    };
   },
 
   /**
